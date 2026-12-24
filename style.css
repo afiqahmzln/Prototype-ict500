@@ -165,3 +165,18 @@ body {
   font-size: 12px;
   color: #333;
 }
+
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  border: 1px solid #000;
+  padding: 2px 6px;
+  margin: 6px 4px 0 0;
+  background: #fafafa;
+}
+
+.desc {
+  font-size: 13px;
+  color: #333;
+  margin: 6px 0 10px;
+}
