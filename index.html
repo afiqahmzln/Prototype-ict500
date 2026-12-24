@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Solo Backpacker Paper Prototype (SCAMPER)</title>
-  <!-- Sambung fail CSS -->
+  <!-- Link CSS file -->
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -100,27 +100,28 @@
           Budget OK • Family Check-In: ON (Auto-notify Ibu &amp; Ayah on arrival)
         </div>
         <div class="safety-box">
-  <h4>Live Location Share (Simulated)</h4>
-  <p class="location-text">Last Updated: <strong>DMK Airport, Gate 4</strong> (2 mins ago)</p>
-  
-  <label class="toggle-row">
-    <input type="checkbox" id="liveLocToggle" onchange="toggleLiveLocation()">
-    <span>Share live location with family</span>
-  </label>
+          <h4>Live Location Share (Simulated)</h4>
+          <p class="location-text">Last Updated: <strong>DMK Airport, Gate 4</strong> (2 mins ago)</p>
 
-  <button type="button" class="btn-secondary" onclick="sendCheckInPin()">
-    Send Quick Check-In Pin
-  </button>
+          <label class="toggle-row">
+            <input type="checkbox" id="liveLocToggle" onchange="toggleLiveLocation()" />
+            <span>Share live location with family</span>
+          </label>
 
-  <div id="liveLocStatus" class="status-box">
-    Status: Location sharing is OFF
-  </div>
-</div>
+          <button type="button" class="btn-secondary" onclick="sendCheckInPin()">
+            Send Quick Check-In Pin
+          </button>
+
+          <div id="liveLocStatus" class="status-box">
+            Status: Location sharing is OFF
+          </div>
+        </div>
       </div>
       <button class="btn secondary" onclick="go('s1')">Restart Flow</button>
     </section>
+  </div>
 
-  <!-- Sambung fail JavaScript -->
+  <!-- Link JavaScript file -->
   <script src="script.js"></script>
 </body>
 </html>
