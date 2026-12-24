@@ -48,3 +48,46 @@ function calcBudget() {
 budgetCap.addEventListener('input', calcBudget);
 estSpend.addEventListener('input', calcBudget);
 emgReserve.addEventListener('input', calcBudget);
+
+.safety-box {
+  border: 1px solid #000;
+  padding: 12px;
+  margin-top: 12px;
+  background: #fff;
+}
+
+.safety-box h4 {
+  margin: 0 0 6px 0;
+  font-size: 14px;
+}
+
+.location-text {
+  font-size: 13px;
+  margin: 0 0 10px 0;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #000;
+  background: #f3f3f3;
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.status-box {
+  border: 1px dashed #666;
+  padding: 8px;
+  font-size: 12px;
+  color: #333;
+}
