@@ -99,6 +99,23 @@
         <div class="status" id="budgetStatus">
           Budget OK • Family Check-In: ON (Auto-notify Ibu &amp; Ayah on arrival)
         </div>
+        <div class="safety-box">
+  <h4>Live Location Share (Simulated)</h4>
+  <p class="location-text">Last Updated: <strong>DMK Airport, Gate 4</strong> (2 mins ago)</p>
+  
+  <label class="toggle-row">
+    <input type="checkbox" id="liveLocToggle" onchange="toggleLiveLocation()">
+    <span>Share live location with family</span>
+  </label>
+
+  <button type="button" class="btn-secondary" onclick="sendCheckInPin()">
+    Send Quick Check-In Pin
+  </button>
+
+  <div id="liveLocStatus" class="status-box">
+    Status: Location sharing is OFF
+  </div>
+</div>
       </div>
       <button class="btn secondary" onclick="go('s1')">Restart Flow</button>
     </section>
