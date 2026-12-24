@@ -91,3 +91,28 @@ emgReserve.addEventListener('input', calcBudget);
   font-size: 12px;
   color: #333;
 }
+
+function toggleLiveLocation() {
+  const isSharing = document.getElementById("liveLocToggle").checked;
+  const statusBox = document.getElementById("liveLocStatus");
+
+  if (isSharing) {
+    statusBox.innerText = "Status: Live location ACTIVE — Shared with Family (Demo)";
+    statusBox.style.borderColor = "#000";
+    statusBox.style.fontWeight = "600";
+  } else {
+    statusBox.innerText = "Status: Location sharing is OFF";
+    statusBox.style.borderColor = "#666";
+    statusBox.style.fontWeight = "400";
+  }
+}
+
+function sendCheckInPin() {
+  const statusBox = document.getElementById("liveLocStatus");
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+  statusBox.innerText = `Status: Check-in pin sent at ${timeStr} (DMK Airport, Gate 4)`;
+  statusBox.style.borderColor = "#000";
+  statusBox.style.fontWeight = "600";
+}
