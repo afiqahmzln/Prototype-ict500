@@ -1,0 +1,50 @@
+function go(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('n-' + id).classList.add('active');
+}
+
+const lockToggle = document.getElementById('lockToggle');
+const alertToggle = document.getElementById('alertToggle');
+const s1Status = document.getElementById('s1Status');
+
+function updateFlags() {
+  const parts = [];
+  if (lockToggle.checked) parts.push('48h Price Lock ON');
+  if (alertToggle.checked) parts.push('Drop Alert ON');
+  s1Status.textContent = 'Status: ' + (parts.length ? parts.join(' • ') : 'Ready to compare');
+}
+
+lockToggle.addEventListener('change', updateFlags);
+alertToggle.addEventListener('change', updateFlags);
+
+function reserveNow() {
+  document.getElementById('reserveStatus').textContent =
+    'Reservation: Locked for 48h (Pay later enabled)';
+}
+
+const budgetCap = document.getElementById('budgetCap');
+const estSpend = document.getElementById('estSpend');
+const emgReserve = document.getElementById('emgReserve');
+const remainingBal = document.getElementById('remainingBal');
+const budgetStatus = document.getElementById('budgetStatus');
+
+function calcBudget() {
+  const cap = Number(budgetCap.value) || 0;
+  const spend = Number(estSpend.value) || 0;
+  const reserve = Number(emgReserve.value) || 0;
+  const balance = cap - spend - reserve;
+
+  remainingBal.textContent = 'RM ' + balance;
+
+  if (balance < 0) {
+    budgetStatus.textContent = 'Warning: Over budget! • Family Check-In: ON';
+  } else {
+    budgetStatus.textContent = 'Budget OK • Family Check-In: ON (Auto-notify Ibu & Ayah on arrival)';
+  }
+}
+
+budgetCap.addEventListener('input', calcBudget);
+estSpend.addEventListener('input', calcBudget);
+emgReserve.addEventListener('input', calcBudget);

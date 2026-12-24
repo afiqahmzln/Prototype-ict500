@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solo Backpacker Paper Prototype (SCAMPER)</title>
+  <!-- Sambung fail CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="phone">
+    <div class="top-bar">
+      <strong>Group 3 • Maizatul</strong>
+      <span>Paper Prototype</span>
+    </div>
+
+    <!-- Screen 1: Search & Worthy Value -->
+    <section id="s1" class="screen active">
+      <div class="tag">SCAMPER: Combine &amp; Substitute</div>
+      <div class="card">
+        <strong>Kuala Lumpur (KUL) → Bangkok (DMK)</strong>
+        <div class="row"><span>Dates:</span><span>24–28 Oct (Solo)</span></div>
+        <div class="row"><span>Worthy Value Score:</span><strong>9.2 / 10</strong></div>
+        <div class="row"><span>All-In Door-to-Door:</span><strong>RM 515</strong></div>
+        <div>
+          <span class="badge">Free Cancellation</span>
+          <span class="badge">No-Fee Date Change</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <label><input type="checkbox" id="lockToggle" /> 48-Hour Price Lock (Hold RM 10)</label><br />
+        <label><input type="checkbox" id="alertToggle" /> Price Drop Alert</label>
+        <div class="status" id="s1Status">Status: Ready to compare</div>
+      </div>
+
+      <button class="btn" onclick="go('s2')">Next: All-In Cost Breakdown →</button>
+    </section>
+
+    <!-- Screen 2: Cost & Policy -->
+    <section id="s2" class="screen">
+      <div class="tag">SCAMPER: Eliminate &amp; Adapt</div>
+      <div class="card">
+        <strong>True "All-In" Estimator</strong>
+        <div class="row"><span>Flight + Hostel</span><span>RM 380</span></div>
+        <div class="row"><span>Baggage (20kg)</span><span>RM 75</span></div>
+        <div class="row"><span>Taxes &amp; Fees</span><span>RM 42</span></div>
+        <div class="row"><span>Airport-to-Hostel Transit</span><span>RM 18</span></div>
+        <hr />
+        <div class="row"><strong>Total (0 Surprise Fees)</strong><strong>RM 515</strong></div>
+      </div>
+
+      <div class="card">
+        <strong>Automated Deadline Alert</strong>
+        <div class="row"><span>Free cancel before:</span><span>22 Oct, 10:14 AM</span></div>
+        <div class="status">Reminder active: 24h &amp; 12h before cutoff</div>
+      </div>
+
+      <button class="btn" onclick="go('s3')">Next: Reserve First (Pay Later) →</button>
+      <button class="btn secondary" onclick="go('s1')">← Back</button>
+    </section>
+
+    <!-- Screen 3: Reverse Booking -->
+    <section id="s3" class="screen">
+      <div class="tag">SCAMPER: Reverse</div>
+      <div class="card">
+        <strong>Reserve First, Pay Later</strong>
+        <p class="desc">
+          Hold your seat &amp; stay first without paying full fare immediately. Review safety &amp; budget before committing.
+        </p>
+        <button class="btn" onclick="reserveNow()">Reserve Now (No Full Payment)</button>
+        <div class="status" id="reserveStatus">Reservation: Not yet locked</div>
+      </div>
+      <button class="btn secondary" onclick="go('s4')">Next: Budget &amp; Safety Check-In →</button>
+    </section>
+
+    <!-- Screen 4: Put to Another Use (Budget + Safety) -->
+    <section id="s4" class="screen">
+      <div class="tag">SCAMPER: Put to Another Use</div>
+      <div class="card">
+        <strong>Solo Budget &amp; Safety Tracker</strong>
+        <div class="row">
+          <label for="budgetCap">Budget Cap (RM):</label>
+          <input type="number" id="budgetCap" value="750" class="num-input" />
+        </div>
+        <div class="row">
+          <label for="estSpend">Estimated Spend (RM):</label>
+          <input type="number" id="estSpend" value="515" class="num-input" />
+        </div>
+        <div class="row">
+          <label for="emgReserve">Emergency Reserve (RM):</label>
+          <input type="number" id="emgReserve" value="200" class="num-input" />
+        </div>
+        <hr />
+        <div class="row">
+          <strong>Remaining Balance:</strong>
+          <strong id="remainingBal">RM 35</strong>
+        </div>
+        <div class="status" id="budgetStatus">
+          Budget OK • Family Check-In: ON (Auto-notify Ibu &amp; Ayah on arrival)
+        </div>
+      </div>
+      <button class="btn secondary" onclick="go('s1')">Restart Flow</button>
+    </section>
+
+  <!-- Sambung fail JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
